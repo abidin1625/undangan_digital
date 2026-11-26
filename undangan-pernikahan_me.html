@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Firman & Atika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c9a96a;
+    --gold-light:#e6d3a3;
+    --gold-dark:#a88a4f;
+    --cream:#faf6ef;
+    --cream-dark:#f0e8d6;
+    --brown:#5b4636;
+    --brown-light:#8a6f56;
+    --white:#ffffff;
+    --shadow:0 10px 40px rgba(91,70,54,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--brown);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:#fff;}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;}
+  .font-script{font-family:'Great Vibes',cursive;}
+  .section{padding:80px 20px;position:relative;}
+  .container{max-width:600px;margin:0 auto;text-align:center;}
+  .divider{
+    width:80px;height:1px;background:var(--gold);margin:20px auto;position:relative;
+  }
+  .divider::before,.divider::after{
+    content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-50%);
+  }
+  .divider::before{left:-15px;}
+  .divider::after{right:-15px;}
+  .btn-gold{
+    display:inline-block;padding:12px 30px;background:var(--gold);color:#fff;
+    text-decoration:none;border-radius:50px;font-size:14px;letter-spacing:1px;
+    transition:all .3s ease;border:none;cursor:pointer;font-family:'Poppins',sans-serif;
+    text-transform:uppercase;
+  }
+  .btn-gold:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,169,106,0.4);}
+
+  /* ===== LOADER / COVER ===== */
+  #cover{
+    position:fixed;inset:0;background:linear-gradient(135deg,#faf6ef 0%,#f0e8d6 100%);
+    z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px;transition:opacity 1s ease, visibility 1s ease;
+  }
+  #cover.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .cover-inner{max-width:480px;}
+  .cover-ornament{
+    width:120px;height:120px;margin:0 auto 20px;
+    border:2px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .cover-ornament::before{
+    content:"";position:absolute;inset:8px;border:1px solid var(--gold-light);border-radius:50%;
+  }
+  .cover-ornament span{font-family:'Great Vibes',cursive;font-size:42px;color:var(--gold);}
+  .cover-sub{font-size:13px;letter-spacing:4px;color:var(--brown-light);text-transform:uppercase;margin-bottom:10px;}
+  .cover-names{font-family:'Great Vibes',cursive;font-size:54px;line-height:1.1;color:var(--brown);margin:10px 0;}
+  .cover-amp{font-size:30px;color:var(--gold);margin:5px 0;}
+  .cover-info{font-size:13px;color:var(--brown-light);margin:20px 0 30px;line-height:1.7;}
+  .cover-info b{color:var(--brown);}
+  #btnOpen{
+    padding:14px 36px;background:transparent;border:1px solid var(--gold);color:var(--gold-dark);
+    border-radius:50px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:2px;
+    text-transform:uppercase;transition:all .3s ease;
+  }
+  #btnOpen:hover{background:var(--gold);color:#fff;box-shadow:0 8px 20px rgba(201,169,106,0.4);}
+
+  /* ===== MUSIC TOGGLE ===== */
+  #musicToggle{
+    position:fixed;top:20px;right:20px;z-index:1000;
+    width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;
+    border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);transition:all .3s ease;
+  }
+  #musicToggle:hover{transform:scale(1.1);}
+  #musicToggle svg{width:20px;height:20px;}
+  .music-rotating{animation:rotate 4s linear infinite;}
+  @keyframes rotate{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#faf6ef 0%,#f5ede0 100%);
+    padding:60px 20px;position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,169,106,0.15) 0%,transparent 70%);
+  }
+  .hero::before{top:-50px;left:-50px;}
+  .hero::after{bottom:-50px;right:-50px;}
+  .hero-ornament{font-size:24px;color:var(--gold);margin-bottom:20px;letter-spacing:10px;}
+  .hero-greeting{font-size:13px;letter-spacing:3px;color:var(--brown-light);text-transform:uppercase;margin-bottom:30px;}
+  .hero-names{font-family:'Great Vibes',cursive;font-size:72px;line-height:1;color:var(--brown);margin:10px 0;}
+  .hero-amp{font-family:'Playfair Display',serif;font-size:36px;color:var(--gold);font-style:italic;margin:5px 0;}
+  .hero-parents{font-size:13px;color:var(--brown-light);margin-top:20px;line-height:1.8;}
+  .hero-parents b{color:var(--brown);}
+  .hero-date{
+    margin-top:30px;padding:15px 30px;background:rgba(255,255,255,0.6);border-radius:10px;
+    display:inline-flex;gap:20px;align-items:center;font-family:'Playfair Display',serif;
+  }
+  .hero-date .day{font-size:32px;color:var(--gold);font-weight:700;line-height:1;}
+  .hero-date .month-year{font-size:11px;letter-spacing:2px;color:var(--brown-light);text-transform:uppercase;text-align:left;}
+  .scroll-down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:24px;color:var(--gold);animation:bounce 2s infinite;}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(10px);}}
+
+  /* ===== COUPLE ===== */
+  .couple{background:var(--cream);}
+  .couple-title{font-size:32px;color:var(--brown);margin-bottom:10px;}
+  .couple-sub{font-size:13px;color:var(--brown-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+  .couple-card{
+    background:#fff;border-radius:20px;padding:30px 20px;margin:20px auto;max-width:420px;
+    box-shadow:var(--shadow);transition:transform .3s ease;
+  }
+  .couple-card:hover{transform:translateY(-5px);}
+  .photo-upload{
+    width:160px;height:160px;border-radius:50%;margin:0 auto 20px;
+    border:3px dashed var(--gold);background:var(--cream-dark);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;cursor:pointer;transition:all .3s ease;
+  }
+  .photo-upload:hover{border-color:var(--gold-dark);background:var(--gold-light);}
+  .photo-upload.has-photo{border-style:solid;border-color:var(--gold);}
+  .photo-upload img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .photo-upload .upload-icon{
+    font-size:30px;color:var(--gold);text-align:center;
+  }
+  .photo-upload .upload-text{
+    position:absolute;bottom:8px;left:0;right:0;text-align:center;
+    font-size:10px;color:var(--brown-light);background:rgba(255,255,255,0.9);padding:3px;
+    letter-spacing:1px;
+  }
+  .photo-upload input{display:none;}
+  .couple-role{font-size:11px;letter-spacing:3px;color:var(--gold-dark);text-transform:uppercase;margin-bottom:8px;}
+  .couple-name{font-family:'Playfair Display',serif;font-size:26px;color:var(--brown);margin-bottom:5px;line-height:1.2;}
+  .couple-fullname{font-size:13px;color:var(--brown-light);margin-bottom:15px;line-height:1.6;}
+  .couple-parents{font-size:12px;color:var(--brown-light);line-height:1.7;border-top:1px solid var(--cream-dark);padding-top:15px;}
+  .couple-parents b{color:var(--brown);font-weight:500;}
+  .amp-center{
+    font-family:'Great Vibes',cursive;font-size:50px;color:var(--gold);margin:10px 0;line-height:1;
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown{background:linear-gradient(135deg,var(--brown) 0%,#3d2e22 100%);color:#fff;}
+  .countdown-title{font-size:28px;color:#fff;margin-bottom:10px;}
+  .countdown-sub{font-size:12px;color:var(--gold-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+  .countdown-grid{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+  .countdown-box{
+    background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);
+    border:1px solid rgba(201,169,106,0.3);border-radius:15px;
+    padding:20px 15px;min-width:75px;
+  }
+  .countdown-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-light);font-weight:700;line-height:1;}
+  .countdown-label{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-top:8px;}
+
+  /* ===== EVENT ===== */
+  .event{background:var(--cream);}
+  .event-title{font-size:32px;color:var(--brown);margin-bottom:10px;}
+  .event-sub{font-size:13px;color:var(--brown-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:50px;}
+  .event-card{
+    background:#fff;border-radius:20px;padding:40px 25px;margin:25px auto;max-width:480px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .event-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-light));
+  }
+  .event-icon{
+    width:60px;height:60px;margin:0 auto 20px;
+    background:var(--cream-dark);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold-dark);
+  }
+  .event-name{font-size:24px;color:var(--brown);margin-bottom:5px;}
+  .event-date{font-size:13px;color:var(--gold-dark);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+  .event-detail{font-size:14px;color:var(--brown-light);line-height:1.8;margin-bottom:5px;}
+  .event-detail b{color:var(--brown);}
+  .event-time{
+    display:inline-flex;gap:10px;align-items:center;
+    background:var(--cream);padding:10px 20px;border-radius:50px;
+    margin-top:15px;font-size:13px;color:var(--brown);
+  }
+  .btn-map{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;padding:10px 24px;background:var(--gold);color:#fff;
+    text-decoration:none;border-radius:50px;font-size:13px;letter-spacing:1px;
+    transition:all .3s ease;
+  }
+  .btn-map:hover{background:var(--gold-dark);transform:translateY(-2px);}
+  .btn-map svg{width:14px;height:14px;}
+
+  /* ===== GALLERY ===== */
+  .gallery{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-dark) 100%);}
+  .gallery-title{font-size:32px;color:var(--brown);margin-bottom:10px;}
+  .gallery-sub{font-size:13px;color:var(--brown-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:480px;margin:0 auto;}
+  .gallery-item{
+    aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;
+    background:var(--cream-dark);border:2px dashed var(--gold);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    transition:all .3s ease;
+  }
+  .gallery-item:hover{border-color:var(--gold-dark);}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;}
+  .gallery-item .upload-icon{font-size:24px;color:var(--gold);}
+  .gallery-item input{display:none;}
+  .gallery-item.has-photo{border-style:solid;}
+  .gallery-item .add-label{
+    position:absolute;bottom:5px;left:5px;right:5px;text-align:center;
+    font-size:10px;color:var(--brown-light);background:rgba(255,255,255,0.85);padding:2px;border-radius:4px;
+  }
+  .lightbox{
+    position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9998;
+    display:none;align-items:center;justify-content:center;padding:20px;cursor:pointer;
+  }
+  .lightbox.active{display:flex;}
+  .lightbox img{max-width:90%;max-height:90%;border-radius:10px;}
+
+  /* ===== RSVP ===== */
+  .rsvp{background:#fff;}
+  .rsvp-title{font-size:32px;color:var(--brown);margin-bottom:10px;}
+  .rsvp-sub{font-size:13px;color:var(--brown-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+  .rsvp-form{max-width:480px;margin:0 auto;text-align:left;}
+  .form-group{margin-bottom:20px;}
+  .form-group label{display:block;font-size:12px;letter-spacing:1px;color:var(--brown-light);text-transform:uppercase;margin-bottom:8px;}
+  .form-group input,.form-group select,.form-group textarea{
+    width:100%;padding:12px 15px;border:1px solid var(--cream-dark);
+    border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;color:var(--brown);
+    background:var(--cream);transition:all .3s ease;
+  }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    outline:none;border-color:var(--gold);background:#fff;
+  }
+  .form-group textarea{resize:vertical;min-height:80px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+  .rsvp-success{
+    background:var(--cream);border:1px solid var(--gold);border-radius:12px;
+    padding:20px;text-align:center;margin-top:20px;display:none;
+  }
+  .rsvp-success.show{display:block;}
+  .rsvp-success h4{color:var(--gold-dark);font-size:18px;margin-bottom:8px;}
+  .rsvp-success p{font-size:13px;color:var(--brown-light);}
+
+  /* ===== GIFT ===== */
+  .gift{background:var(--cream);}
+  .gift-title{font-size:32px;color:var(--brown);margin-bottom:10px;}
+  .gift-sub{font-size:13px;color:var(--brown-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+  .gift-card{
+    background:#fff;border-radius:15px;padding:25px;margin:15px auto;max-width:420px;
+    box-shadow:var(--shadow);text-align:left;
+  }
+  .gift-bank{display:flex;align-items:center;gap:15px;margin-bottom:15px;}
+  .gift-bank-logo{
+    width:50px;height:50px;border-radius:10px;background:var(--cream-dark);
+    display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold-dark);font-weight:700;
+  }
+  .gift-bank-info h4{font-size:16px;color:var(--brown);margin-bottom:2px;}
+  .gift-bank-info p{font-size:11px;color:var(--brown-light);letter-spacing:1px;text-transform:uppercase;}
+  .gift-account{
+    background:var(--cream);padding:12px 15px;border-radius:8px;
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+  }
+  .gift-account-num{font-family:'Playfair Display',serif;font-size:18px;color:var(--brown);letter-spacing:1px;}
+  .gift-account-name{font-size:11px;color:var(--brown-light);}
+  .btn-copy{
+    background:var(--gold);color:#fff;border:none;padding:8px 15px;
+    border-radius:6px;font-size:11px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;
+    transition:all .3s ease;
+  }
+  .btn-copy:hover{background:var(--gold-dark);}
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:linear-gradient(135deg,var(--brown) 0%,#3d2e22 100%);color:#fff;
+    padding:80px 20px;text-align:center;
+  }
+  .closing-quote{
+    font-family:'Great Vibes',cursive;font-size:32px;color:var(--gold-light);
+    margin-bottom:20px;line-height:1.4;
+  }
+  .closing-text{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:30px;max-width:480px;margin-left:auto;margin-right:auto;}
+  .closing-names{font-family:'Great Vibes',cursive;font-size:42px;color:var(--gold-light);margin:20px 0;}
+  .closing-thanks{font-size:12px;letter-spacing:3px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-top:30px;}
+  .closing-footer{margin-top:40px;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;}
+
+  /* ===== FLOATING MENU ===== */
+  .floating-menu{
+    position:fixed;bottom:20px;right:20px;z-index:1000;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .float-btn{
+    width:46px;height:46px;border-radius:50%;background:#fff;color:var(--gold-dark);
+    border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);transition:all .3s ease;
+  }
+  .float-btn:hover{background:var(--gold);color:#fff;transform:scale(1.1);}
+  .float-btn svg{width:20px;height:20px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:480px){
+    .hero-names{font-size:54px;}
+    .hero-amp{font-size:28px;}
+    .cover-names{font-size:42px;}
+    .couple-title,.event-title,.gallery-title,.rsvp-title,.gift-title{font-size:26px;}
+    .form-row{grid-template-columns:1fr;}
+    .countdown-box{min-width:65px;padding:15px 10px;}
+    .countdown-num{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER / LOADER ===== -->
+<div id="cover">
+  <div class="cover-inner">
+    <div class="cover-ornament"><span>F&amp;A</span></div>
+    <p class="cover-sub">The Wedding Of</p>
+    <h1 class="cover-names">Firman &amp; Atika</h1>
+    <div class="cover-info">
+      Kepada Yth. <b>Bapak/Ibu/Saudara/i</b><br>
+      <span id="guestName">Tamu Undangan</span><br><br>
+      <small>*Mohon maaf apabila ada kesalahan penulisan nama/gelar</small>
+    </div>
+    <button id="btnOpen" onclick="openInvitation()">Buka Undangan</button>
+  </div>
+</div>
+
+<!-- ===== MUSIC TOGGLE ===== -->
+<button id="musicToggle" onclick="toggleMusic()" style="display:none;">
+  <svg id="musicIcon" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+  </svg>
+</button>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="home">
+  <div class="hero-ornament">&#10086; &#10086; &#10086;</div>
+  <p class="hero-greeting">Bismillahirrahmanirrahim</p>
+  <p style="font-size:13px;color:var(--brown-light);max-width:480px;line-height:1.8;margin-bottom:30px;">
+    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami
+  </p>
+  <div class="divider"></div>
+  <h1 class="hero-names">Firman Abidin</h1>
+  <p class="hero-amp">&amp;</p>
+  <h1 class="hero-names">Atika Octaviana</h1>
+  <div class="divider"></div>
+  <p class="hero-parents">
+    <b>Firman Abidin bin Mat Jusi</b><br>
+    &amp;<br>
+    <b>Atika Octaviana binti Ahmad Taufik Hidayat</b>
+  </p>
+  <div class="hero-date">
+    <div class="day">14</div>
+    <div class="month-year">Desember<br>2026</div>
+  </div>
+  <div class="scroll-down">&#8964;</div>
+</section>
+
+<!-- ===== COUPLE ===== -->
+<section class="section couple" id="couple">
+  <div class="container">
+    <h2 class="couple-title">Mempelai</h2>
+    <p class="couple-sub">Pasangan Bahagia</p>
+    <div class="divider"></div>
+
+    <!-- Groom -->
+    <div class="couple-card">
+      <div class="photo-upload" onclick="document.getElementById('photoGroom').click()">
+        <div class="upload-icon">&#128247;</div>
+        <div class="upload-text">Upload Foto</div>
+        <img id="previewGroom" src="" style="display:none;" alt="Foto Mempelai Pria">
+        <input type="file" id="photoGroom" accept="image/*" onchange="previewPhoto(this,'previewGroom',this.parentElement)">
+      </div>
+      <p class="couple-role">Mempelai Pria</p>
+      <h3 class="couple-name">Firman Abidin</h3>
+      <p class="couple-fullname">Firman Abidin bin Mat Jusi</p>
+      <div class="couple-parents">
+        Putra dari Bapak<br>
+        <b>Mat Jusi</b><br>
+        &amp; Ibu<br>
+        <b>(Nama Ibu)</b>
+      </div>
+    </div>
+
+    <div class="amp-center">&amp;</div>
+
+    <!-- Bride -->
+    <div class="couple-card">
+      <div class="photo-upload" onclick="document.getElementById('photoBride').click()">
+        <div class="upload-icon">&#128247;</div>
+        <div class="upload-text">Upload Foto</div>
+        <img id="previewBride" src="" style="display:none;" alt="Foto Mempelai Wanita">
+        <input type="file" id="photoBride" accept="image/*" onchange="previewPhoto(this,'previewBride',this.parentElement)">
+      </div>
+      <p class="couple-role">Mempelai Wanita</p>
+      <h3 class="couple-name">Atika Octaviana</h3>
+      <p class="couple-fullname">Atika Octaviana binti Ahmad Taufik Hidayat</p>
+      <div class="couple-parents">
+        Putri dari Bapak<br>
+        <b>Ahmad Taufik Hidayat</b><br>
+        &amp; Ibu<br>
+        <b>(Nama Ibu)</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section class="section countdown" id="countdown">
+  <div class="container">
+    <h2 class="countdown-title">Menuju Hari Bahagia</h2>
+    <p class="countdown-sub">Hitung Mundur Acara</p>
+    <div class="divider" style="background:var(--gold-light);"></div>
+    <div class="countdown-grid">
+      <div class="countdown-box">
+        <div class="countdown-num" id="cdDays">00</div>
+        <div class="countdown-label">Hari</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-num" id="cdHours">00</div>
+        <div class="countdown-label">Jam</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-num" id="cdMins">00</div>
+        <div class="countdown-label">Menit</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-num" id="cdSecs">00</div>
+        <div class="countdown-label">Detik</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENT ===== -->
+<section class="section event" id="event">
+  <div class="container">
+    <h2 class="event-title">Rangkaian Acara</h2>
+    <p class="event-sub">Save The Date</p>
+    <div class="divider"></div>
+
+    <!-- Akad Nikah -->
+    <div class="event-card">
+      <div class="event-icon">&#128085;</div>
+      <h3 class="event-name">Akad Nikah</h3>
+      <p class="event-date">Minggu, 14 Desember 2026</p>
+      <p class="event-detail"><b>Pukul:</b> 08.00 - 10.00 WIB</p>
+      <p class="event-detail"><b>Tempat:</b> Masjid Agung Al-Hikmah</p>
+      <p class="event-detail"><b>Alamat:</b> Jl. Raya Kebahagiaan No. 14, Kota Harmoni</p>
+      <div class="event-time">
+        <span>&#128344;</span> 08.00 - 10.00 WIB
+      </div>
+      <br>
+      <a href="https://maps.google.com/?q=Masjid+Agung+Al-Hikmah" target="_blank" class="btn-map">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Lihat Lokasi
+      </a>
+    </div>
+
+    <!-- Resepsi -->
+    <div class="event-card">
+      <div class="event-icon">&#127881;</div>
+      <h3 class="event-name">Resepsi Pernikahan</h3>
+      <p class="event-date">Minggu, 14 Desember 2026</p>
+      <p class="event-detail"><b>Pukul:</b> 11.00 - 14.00 WIB</p>
+      <p class="event-detail"><b>Tempat:</b> Ballroom Gardenia Hall</p>
+      <p class="event-detail"><b>Alamat:</b> Jl. Bunga Melati No. 88, Kota Harmoni</p>
+      <div class="event-time">
+        <span>&#128344;</span> 11.00 - 14.00 WIB
+      </div>
+      <br>
+      <a href="https://maps.google.com/?q=Ballroom+Gardenia+Hall" target="_blank" class="btn-map">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Lihat Lokasi
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <h2 class="gallery-title">Galeri Foto</h2>
+    <p class="gallery-sub">Momen Bahagia</p>
+    <div class="divider"></div>
+    <p style="font-size:12px;color:var(--brown-light);margin-bottom:20px;">
+      Klik kotak untuk mengunggah foto moment kalian
+    </p>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="document.getElementById('gallery1').click()">
+        <div class="upload-icon">&#128247;</div>
+        <div class="add-label">Upload</div>
+        <img id="previewGallery1" src="" style="display:none;" onclick="event.stopPropagation();openLightbox(this.src)">
+        <input type="file" id="gallery1" accept="image/*" onchange="previewGallery(this,'previewGallery1')">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('gallery2').click()">
+        <div class="upload-icon">&#128247;</div>
+        <div class="add-label">Upload</div>
+        <img id="previewGallery2" src="" style="display:none;" onclick="event.stopPropagation();openLightbox(this.src)">
+        <input type="file" id="gallery2" accept="image/*" onchange="previewGallery(this,'previewGallery2')">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('gallery3').click()">
+        <div class="upload-icon">&#128247;</div>
+        <div class="add-label">Upload</div>
+        <img id="previewGallery3" src="" style="display:none;" onclick="event.stopPropagation();openLightbox(this.src)">
+        <input type="file" id="gallery3" accept="image/*" onchange="previewGallery(this,'previewGallery3')">
+      </div>
+      <div class="gallery-item" onclick="document.getElementById('gallery4').click()">
+        <div class="upload-icon">&#128247;</div>
+        <div class="add-label">Upload</div>
+        <img id="previewGallery4" src="" style="display:none;" onclick="event.stopPropagation();openLightbox(this.src)">
+        <input type="file" id="gallery4" accept="image/*" onchange="previewGallery(this,'previewGallery4')">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Preview">
+</div>
+
+<!-- ===== RSVP ===== -->
+<section class="section rsvp" id="rsvp">
+  <div class="container">
+    <h2 class="rsvp-title">RSVP</h2>
+    <p class="rsvp-sub">Konfirmasi Kehadiran</p>
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--brown-light);margin-bottom:30px;">
+      Mohon konfirmasi kehadiran Anda untuk mempermudah kami mempersiapkan acara
+    </p>
+    <form class="rsvp-form" onsubmit="submitRSVP(event)">
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="rsvpName" required placeholder="Masukkan nama Anda">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jumlah Hadir</label>
+          <select id="rsvpCount" required>
+            <option value="">Pilih</option>
+            <option value="1">1 Orang</option>
+            <option value="2">2 Orang</option>
+            <option value="3">3 Orang</option>
+            <option value="4">4 Orang</option>
+            <option value="5+">5+ Orang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kehadiran</label>
+          <select id="rsvpAttend" required>
+            <option value="">Pilih</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ucapan &amp; Doa</label>
+        <textarea id="rsvpMessage" placeholder="Tuliskan ucapan dan doa terbaik Anda..."></textarea>
+      </div>
+      <button type="submit" class="btn-gold" style="width:100%;">Kirim Konfirmasi</button>
+    </form>
+    <div class="rsvp-success" id="rsvpSuccess">
+      <h4>&#10003; Terima Kasih!</h4>
+      <p>Konfirmasi kehadiran Anda telah terkirim. Doa Anda adalah hadiah terindah untuk kami.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GIFT ===== -->
+<section class="section gift" id="gift">
+  <div class="container">
+    <h2 class="gift-title">Wedding Gift</h2>
+    <p class="gift-sub">Amplop Digital</p>
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--brown-light);margin-bottom:30px;">
+      Bagi yang ingin memberikan tanda kasih, dapat melalui:
+    </p>
+
+    <div class="gift-card">
+      <div class="gift-bank">
+        <div class="gift-bank-logo">BCA</div>
+        <div class="gift-bank-info">
+          <h4>Bank BCA</h4>
+          <p>Transfer Bank</p>
+        </div>
+      </div>
+      <div class="gift-account">
+        <div>
+          <div class="gift-account-num">1234 5678 901</div>
+          <div class="gift-account-name">a.n. Firman Abidin</div>
+        </div>
+        <button class="btn-copy" onclick="copyText('12345678901')">Salin</button>
+      </div>
+    </div>
+
+    <div class="gift-card">
+      <div class="gift-bank">
+        <div class="gift-bank-logo">M</div>
+        <div class="gift-bank-info">
+          <h4>Bank Mandiri</h4>
+          <p>Transfer Bank</p>
+        </div>
+      </div>
+      <div class="gift-account">
+        <div>
+          <div class="gift-account-num">9876 5432 100</div>
+          <div class="gift-account-name">a.n. Atika Octaviana</div>
+        </div>
+        <button class="btn-copy" onclick="copyText('98765432100')">Salin</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <p class="closing-quote">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."</p>
+  <p style="font-size:11px;color:var(--gold-light);letter-spacing:2px;text-transform:uppercase;">- Q.S. Ar-Rum: 21 -</p>
+  <div class="divider" style="background:var(--gold-light);margin:30px auto;"></div>
+  <p class="closing-text">
+    Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.<br><br>
+    Atas kehadiran dan doa restu yang diberikan, kami mengucapkan terima kasih.
+  </p>
+  <p style="font-size:12px;color:var(--gold-light);letter-spacing:3px;text-transform:uppercase;">Kami yang berbahagia,</p>
+  <h2 class="closing-names">Firman &amp; Atika</h2>
+  <p class="closing-thanks">Jazakumullah Khairan</p>
+  <p class="closing-footer">Undangan Digital Pernikahan &bull; 2026</p>
+</section>
+
+<!-- ===== FLOATING MENU ===== -->
+<div class="floating-menu">
+  <button class="float-btn" onclick="document.getElementById('home').scrollIntoView()" title="Beranda">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+  </button>
+  <button class="float-btn" onclick="document.getElementById('event').scrollIntoView()" title="Acara">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+  </button>
+  <button class="float-btn" onclick="document.getElementById('rsvp').scrollIntoView()" title="RSVP">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM6 10h8v2H6zm0 4h8v2H6zm10-4h2v2h-2zm0 4h2v2h-2z"/></svg>
+  </button>
+</div>
+
+<!-- ===== AUDIO (Background Music) ===== -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/18/audio_3c2e1d6e7a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // ====== OPEN INVITATION ======
+  function openInvitation(){
+    document.getElementById('cover').classList.add('hidden');
+    document.getElementById('musicToggle').style.display='flex';
+    setTimeout(()=>{playMusic();},500);
+    setTimeout(()=>{document.getElementById('home').scrollIntoView();},800);
+  }
+
+  // ====== GUEST NAME FROM URL ======
+  const urlParams=new URLSearchParams(window.location.search);
+  const guest=urlParams.get('to');
+  if(guest){
+    document.getElementById('guestName').textContent=decodeURIComponent(guest);
+  }
+
+  // ====== MUSIC ======
+  let isPlaying=false;
+  const music=document.getElementById('bgMusic');
+  const musicIcon=document.getElementById('musicIcon');
+  function playMusic(){
+    music.play().then(()=>{isPlaying=true;musicIcon.classList.add('music-rotating');}).catch(()=>{});
+  }
+  function toggleMusic(){
+    if(isPlaying){
+      music.pause();
+      isPlaying=false;
+      musicIcon.classList.remove('music-rotating');
+    }else{
+      music.play();
+      isPlaying=true;
+      musicIcon.classList.add('music-rotating');
+    }
+  }
+
+  // ====== COUNTDOWN ======
+  const weddingDate=new Date("2026-12-14T08:00:00+07:00").getTime();
+  function updateCountdown(){
+    const now=new Date().getTime();
+    const diff=weddingDate-now;
+    if(diff<0){
+      document.getElementById('cdDays').textContent="00";
+      document.getElementById('cdHours').textContent="00";
+      document.getElementById('cdMins').textContent="00";
+      document.getElementById('cdSecs').textContent="00";
+      return;
+    }
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs=Math.floor((diff%(1000*60))/1000);
+    document.getElementById('cdDays').textContent=String(days).padStart(2,'0');
+    document.getElementById('cdHours').textContent=String(hours).padStart(2,'0');
+    document.getElementById('cdMins').textContent=String(mins).padStart(2,'0');
+    document.getElementById('cdSecs').textContent=String(secs).padStart(2,'0');
+  }
+  setInterval(updateCountdown,1000);
+  updateCountdown();
+
+  // ====== PHOTO UPLOAD ======
+  function previewPhoto(input,previewId,parent){
+    const file=input.files[0];
+    if(file){
+      const reader=new FileReader();
+      reader.onload=function(e){
+        const img=document.getElementById(previewId);
+        img.src=e.target.result;
+        img.style.display='block';
+        parent.classList.add('has-photo');
+        parent.querySelector('.upload-icon').style.display='none';
+        parent.querySelector('.upload-text').style.display='none';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function previewGallery(input,previewId){
+    const file=input.files[0];
+    if(file){
+      const reader=new FileReader();
+      reader.onload=function(e){
+        const img=document.getElementById(previewId);
+        img.src=e.target.result;
+        img.style.display='block';
+        img.style.width='100%';
+        img.style.height='100%';
+        img.style.objectFit='cover';
+        input.parentElement.classList.add('has-photo');
+        input.parentElement.querySelector('.upload-icon').style.display='none';
+        input.parentElement.querySelector('.add-label').style.display='none';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  // ====== LIGHTBOX ======
+  function openLightbox(src){
+    document.getElementById('lightboxImg').src=src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('active');
+  }
+
+  // ====== RSVP ======
+  function submitRSVP(e){
+    e.preventDefault();
+    const name=document.getElementById('rsvpName').value;
+    const count=document.getElementById('rsvpCount').value;
+    const attend=document.getElementById('rsvpAttend').value;
+    const message=document.getElementById('rsvpMessage').value;
+    // Save to localStorage as demo
+    const rsvpData={name,count,attend,message,date:new Date().toISOString()};
+    let allRSVP=JSON.parse(localStorage.getItem('weddingRSVP')||'[]');
+    allRSVP.push(rsvpData);
+    localStorage.setItem('weddingRSVP',JSON.stringify(allRSVP));
+    // Show success
+    document.getElementById('rsvpSuccess').classList.add('show');
+    document.getElementById('rsvpSuccess').innerHTML='<h4>&#10003; Terima Kasih, '+name+'!</h4><p>Konfirmasi kehadiran Anda ('+attend+', '+count+' orang) telah terkirim. Doa Anda adalah hadiah terindah untuk kami.</p>';
+    // Reset form
+    e.target.reset();
+    setTimeout(()=>{document.getElementById('rsvpSuccess').classList.remove('show');},8000);
+  }
+
+  // ====== COPY TEXT ======
+  function copyText(text){
+    navigator.clipboard.writeText(text).then(()=>{
+      alert('Nomor rekening berhasil disalin: '+text);
+    }).catch(()=>{
+      const ta=document.createElement('textarea');
+      ta.value=text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      alert('Nomor rekening berhasil disalin: '+text);
+    });
+  }
+
+  // ====== SCROLL ANIMATION ======
+  const observerOptions={threshold:0.1};
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.style.opacity='1';
+        entry.target.style.transform='translateY(0)';
+      }
+    });
+  },observerOptions);
+  document.querySelectorAll('.couple-card,.event-card,.gift-card,.countdown-box').forEach(el=>{
+    el.style.opacity='0';
+    el.style.transform='translateY(30px)';
+    el.style.transition='opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
